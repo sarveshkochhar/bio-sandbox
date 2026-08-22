@@ -1,0 +1,120 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Light (default): white paper, near-black ink, one orange accent. */
+:root {
+  color-scheme: light;
+  --c-bg: 255 255 255;
+  --c-bg-panel: 255 255 255;
+  --c-bg-raised: 250 248 245;
+  --c-bg-input: 255 255 255;
+  --c-line: 234 231 225;
+  --c-line-soft: 243 241 236;
+  --c-ink: 27 26 24;
+  --c-ink-dim: 111 107 100;
+  --c-ink-faint: 162 157 149;
+  --c-accent: 226 96 13;
+  --c-accent-warm: 240 160 42;
+  --c-accent-bad: 200 57 27;
+  --c-accent-good: 192 122 18;
+  --c-accent-vio: 184 100 31;
+  /* the arena renders as a scene and keeps its own dark palette in both themes */
+  --c-scene: 10 13 17;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --c-bg: 13 16 19;
+  --c-bg-panel: 20 25 32;
+  --c-bg-raised: 26 33 42;
+  --c-bg-input: 10 13 17;
+  --c-line: 36 44 55;
+  --c-line-soft: 28 35 44;
+  --c-ink: 223 230 238;
+  --c-ink-dim: 147 161 177;
+  --c-ink-faint: 93 107 123;
+  --c-accent: 232 111 32;
+  --c-accent-warm: 217 155 74;
+  --c-accent-bad: 217 97 74;
+  --c-accent-good: 217 155 74;
+  --c-accent-vio: 200 130 70;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  @apply bg-bg text-ink font-sans antialiased;
+  font-feature-settings: 'tnum' 1, 'cv05' 1;
+  overscroll-behavior: none;
+}
+
+::-webkit-scrollbar { width: 9px; height: 9px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgb(var(--c-line)); border-radius: 5px; }
+::-webkit-scrollbar-thumb:hover { background: rgb(var(--c-ink-faint) / 0.6); }
+
+@layer components {
+  .panel {
+    @apply bg-bg-panel border border-line rounded-md;
+  }
+  /* Sentence case, no letter-spacing gimmicks — headings should read, not shout. */
+  .panel-head {
+    @apply flex items-center justify-between px-3 h-9 border-b border-line
+           text-2xs normal-case tracking-normal text-ink-dim font-sans shrink-0;
+  }
+  .btn {
+    @apply inline-flex items-center gap-1.5 px-2.5 h-7 rounded-md border border-line
+           bg-bg text-xs text-ink hover:bg-bg-raised hover:border-ink-faint/60
+           transition-colors disabled:opacity-40 disabled:cursor-not-allowed
+           disabled:hover:border-line disabled:hover:bg-bg whitespace-nowrap;
+  }
+  .btn-primary {
+    @apply bg-accent border-accent text-white hover:brightness-95;
+  }
+  .btn-danger {
+    @apply bg-bg border-accent-bad/40 text-accent-bad hover:bg-accent-bad/10;
+  }
+  .btn-sm { @apply h-6 px-2 text-2xs; }
+  .input {
+    @apply bg-bg-input border border-line rounded-md px-2 h-7 text-xs text-ink font-sans
+           focus:outline-none focus:border-accent w-full;
+  }
+  .select { @apply input pr-6 appearance-none cursor-pointer; }
+  .label {
+    @apply text-2xs normal-case tracking-normal text-ink-faint font-sans;
+  }
+  .metric { @apply font-mono tabular-nums; }
+  .tag {
+    @apply inline-flex items-center px-1.5 py-px rounded text-3xs font-sans normal-case
+           tracking-normal border;
+  }
+  .hairline { @apply border-line; }
+  .scroll-y { @apply overflow-y-auto overflow-x-hidden; }
+}
+
+input[type='range'] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 3px;
+  background: rgb(var(--c-line));
+  border-radius: 2px;
+  outline: none;
+}
+input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: rgb(var(--c-accent));
+  cursor: pointer;
+  border: none;
+}
+input[type='range']::-moz-range-thumb {
+  width: 11px; height: 11px; border-radius: 50%;
+  background: rgb(var(--c-accent)); cursor: pointer; border: none;
+}
+input[type='checkbox'] { accent-color: rgb(var(--c-accent)); }

@@ -1,0 +1,58 @@
+{
+  "datasetId": "flywire-fafb-783",
+  "name": "FlyWire FAFB v783",
+  "provenance": {
+    "kind": "MEASURED",
+    "label": "FlyWire FAFB whole-brain connectome (v783)",
+    "species": "Drosophila melanogaster",
+    "sex": "female",
+    "coverage": "Whole brain (central brain + optic lobes), FAFB EM volume",
+    "version": "783",
+    "sourceName": "FlyWire consortium",
+    "sourceUrl": "https://doi.org/10.5281/zenodo.10676866",
+    "license": "CC BY 4.0",
+    "citation": "Dorkenwald S. et al. Neuronal wiring diagram of an adult brain. Nature 634, 124-138 (2024). Schlegel P. et al. Whole-brain annotation and multi-connectome cell typing of Drosophila. Nature 634, 139-152 (2024). Zheng Z. et al. Cell 174, 730-743 (2018). Connectivity release: Zenodo doi:10.5281/zenodo.10676866 (v783).",
+    "notes": "Structural data only. Neuron dynamics, conduction delays, excitatory/inhibitory sign, plasticity, sensory encoding and motor decoding are supplied by the simulator and are MODEL ASSUMPTIONS, not measurements."
+  },
+  "preparedAt": "2026-08-22T07:55:52Z",
+  "preparedBy": "scripts/prepare_flywire.py",
+  "filters": {
+    "minSynapseCount": 5,
+    "superClass": null
+  },
+  "counts": {
+    "neurons": 139248,
+    "connections": 2709955,
+    "rawConnectionRows": 16847997
+  },
+  "files": {
+    "neurons": {
+      "path": "neurons.csv.gz",
+      "format": "csv.gz"
+    },
+    "connections": {
+      "path": "connections_min5.csv.gz",
+      "format": "csv.gz"
+    }
+  },
+  "sourceFiles": [
+    {
+      "name": "Supplemental_file1_neuron_annotations.tsv",
+      "sha256": "9a4f8b2f843196074431ebd7cd883536afa1be86c8a4ce90970441e8be81d1be",
+      "bytes": 31718505,
+      "origin": "https://github.com/flyconnectome/flywire_annotations"
+    },
+    {
+      "name": "proofread_connections_783.feather",
+      "sha256": "24f960ae3e7d4f8cd30db3b62e99fb5179cc3d1e76d8c155bfb441e9737d3faf",
+      "bytes": 852022274,
+      "origin": "https://doi.org/10.5281/zenodo.10676866"
+    }
+  ],
+  "modelAssumptions": [
+    "Synapse counts are measured; the scalar synaptic weight used by the simulation is derived from them by a transfer function chosen in the application.",
+    "Excitatory/inhibitory sign is inferred from the predicted transmitter (argmax of the per-connection transmitter prediction averages, falling back to the presynaptic neuron's top_nt), which is itself a prediction, and the receptor identity is unknown.",
+    "Conduction delays are not measured in this dataset and are assigned by the simulator.",
+    "Positions are FAFB volume coordinates (soma where available), rescaled for layout."
+  ]
+}

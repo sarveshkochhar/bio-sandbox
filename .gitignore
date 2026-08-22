@@ -1,0 +1,9 @@
+node_modules
+dist
+/datasets/
+data/
+*.log
+.DS_Store
+.env
+.env.*
+tsconfig.tsbuildinfo
