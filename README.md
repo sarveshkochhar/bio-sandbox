@@ -25,10 +25,11 @@ carry it too.
 
 ## Screenshots
 
-<!-- Add screenshots to docs/screenshots/ and reference them here, e.g.: -->
-<!-- ![Lab view](docs/screenshots/lab.png) -->
-<!-- ![Brain atlas](docs/screenshots/brain.png) -->
-<!-- ![Data library](docs/screenshots/data-library.png) -->
+![Lab view — neural viewport, live telemetry, and the lab assistant chat](docs/screenshots/lab-view.png)
+
+*The LAB view: neural viewport (left), the arena with the organism, sensors and
+food/obstacle/light/hazard objects (center), live biological telemetry, and the
+environment-only lab assistant (right).*
 
 ## Running
 
